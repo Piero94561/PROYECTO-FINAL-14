@@ -1,0 +1,879 @@
+/* ====================================================
+                       VARIABLES Y CONFIGURACIÓN
+        =====================================================*/
+        :root {
+            --primario: #e74c3c;
+            --secundario: #2c3e50;
+            --acento: #f39c12;
+            --negro: #1a1a1a;
+            --blanco: #ffffff;
+            --gris: #ecf0f1;
+            --sombra: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: var(--blanco);
+            color: var(--negro);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ====================================================
+                          HEADER Y NAVBAR
+        =====================================================*/
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(15px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--blanco);
+
+            opacity: 0;
+            animation: aparecerLogo 1.2s forwards 0.5s;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, rgba(39, 39, 39, 0.9), rgba(230, 43, 43, 0.8));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        @keyframes aparecerLogo {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* MENÚ PRINCIPAL */
+        nav {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 10px 20px;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primario);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        nav a:hover::before {
+            left: 0;
+        }
+
+        nav a:hover {
+            color: var(--blanco);
+            transform: translateY(-3px);
+        }
+
+        /* MENÚ DESPLEGABLE */
+        .menu-desplegable {
+            position: relative;
+        }
+
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--blanco);
+            border-radius: 12px;
+            transition: max-height 0.6s ease;
+            width: 220px;
+            box-shadow: var(--sombra);
+            opacity: 0;
+        }
+
+        .submenu a {
+            color: var(--negro);
+            display: block;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            font-weight: 500;
+        }
+
+        .submenu a::before {
+            display: none;
+        }
+
+        .submenu a:hover {
+            background: var(--gris);
+            color: var(--primario);
+            transform: translateX(5px);
+        }
+
+        .menu-desplegable:hover .submenu {
+            max-height: 300px;
+            opacity: 1;
+        }
+
+        /* ====================================================
+                            HERO SECTION
+        =====================================================*/
+        .hero {
+            background: linear-gradient(135deg, rgba(95, 95, 95, 0.9), rgba(95, 95, 95, 0.8)),
+                url('fondo.jpg') center/cover no-repeat;
+            height: 100vh;
+            color: var(--blanco);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            opacity: 0;
+            animation: aparecerHero 1.5s forwards 1s;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        @keyframes aparecerHero {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* BOTÓN HERO */
+        .btn-hero {
+            background: var(--acento);
+            color: var(--blanco);
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(243, 156, 18, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: var(--transition);
+        }
+
+        .btn-hero:hover::before {
+            left: 100%;
+        }
+
+        .btn-hero:hover {
+            background: #e67e22;
+            transform: scale(1.08) translateY(-5px);
+            box-shadow: 0 12px 30px rgba(243, 156, 18, 0.6);
+        }
+
+        /* ====================================================
+                         BANNER ANIMADO
+        =====================================================*/
+        .banner-oferta {
+            background: linear-gradient(90deg, var(--primario), var(--acento));
+            padding: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            animation: animarBanner 8s infinite alternate ease-in-out;
+            color: var(--blanco);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes animarBanner {
+            0% {
+                background: linear-gradient(90deg, var(--primario), var(--acento));
+                letter-spacing: 2px;
+            }
+
+            50% {
+                background: linear-gradient(90deg, var(--acento), var(--primario));
+                letter-spacing: 4px;
+            }
+
+            100% {
+                background: linear-gradient(90deg, var(--primario), var(--acento));
+                letter-spacing: 2px;
+            }
+        }
+
+        /* ====================================================
+                         SECCIÓN CATEGORÍAS
+        =====================================================*/
+        .seccion-titulo {
+            text-align: center;
+            font-size: 3rem;
+            margin: 80px 0 50px;
+            color: var(--secundario);
+            position: relative;
+            opacity: 0;
+            animation: aparecerTitulo 1s forwards 1.5s;
+        }
+
+        .seccion-titulo::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primario);
+            border-radius: 2px;
+        }
+
+        @keyframes aparecerTitulo {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .categorias {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .categoria {
+            width: 280px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--secundario), #34495e);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--blanco);
+            transition: var(--transition);
+            opacity: 0;
+            box-shadow: var(--sombra);
+            position: relative;
+            overflow: hidden;
+
+            animation: aparecerCategoria 0.8s ease forwards,
+                rotarCategoria 1.2s ease forwards,
+                cambiarColorCategoria 3s ease forwards;
+        }
+
+        .categoria::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: var(--transition);
+        }
+
+        .categoria:hover::before {
+            transform: translateX(100%);
+        }
+
+        .categoria:nth-child(1) {
+            animation-delay: 0.3s, 0.6s, 1s;
+        }
+
+        .categoria:nth-child(2) {
+            animation-delay: 0.5s, 0.8s, 1.2s;
+        }
+
+        .categoria:nth-child(3) {
+            animation-delay: 0.7s, 1s, 1.4s;
+        }
+
+        .categoria:nth-child(4) {
+            animation-delay: 0.9s, 1.2s, 1.6s;
+        }
+
+        @keyframes aparecerCategoria {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotarCategoria {
+            from {
+                transform: rotateY(0deg);
+            }
+
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        @keyframes cambiarColorCategoria {
+            from {
+                background: linear-gradient(135deg, var(--secundario), #34495e);
+            }
+
+            to {
+                background: linear-gradient(135deg, var(--primario), var(--acento));
+            }
+        }
+
+        .categoria:hover {
+            transform: scale(1.08) rotateY(10deg);
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ====================================================
+                         SECCIÓN MOTOS DESTACADAS
+        =====================================================*/
+        .motos-destacadas {
+            background: var(--gris);
+            padding: 80px 40px;
+        }
+
+        .contenedor-motos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .moto-card {
+            background: var(--blanco);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            transition: var(--transition);
+            opacity: 0;
+            animation: aparecerMoto 1.2s forwards;
+            position: relative;
+        }
+
+        .contenedor-motos .moto-card:nth-child(1) {
+            animation-delay: 0.4s;
+        }
+
+        .contenedor-motos .moto-card:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .contenedor-motos .moto-card:nth-child(3) {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes aparecerMoto {
+            from {
+                opacity: 0;
+                transform: translateY(60px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .moto-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .moto-imagen {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, var(--secundario), var(--primario));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--blanco);
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .moto-imagen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: var(--transition);
+        }
+
+        .moto-card:hover .moto-imagen::before {
+            transform: translateX(100%);
+        }
+
+        .moto-info {
+            padding: 25px;
+        }
+
+        .moto-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: var(--secundario);
+        }
+
+        .moto-especificaciones {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .moto-especificaciones li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+
+        .moto-especificaciones li:last-child {
+            border-bottom: none;
+        }
+
+        .moto-precio {
+            font-size: 2rem;
+            color: var(--primario);
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .btn-comprar {
+            background: var(--primario);
+            color: var(--blanco);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-comprar:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        /* ====================================================
+                         BANNER DESLIZANTE
+        =====================================================*/
+        .banner-deslizante {
+            background: var(--secundario);
+            padding: 25px;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 600;
+            animation: slideIn 2.5s ease-out forwards;
+            opacity: 0;
+            color: var(--blanco);
+        }
+
+        @keyframes slideIn {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ====================================================
+                         SECCIÓN SERVICIOS
+        =====================================================*/
+        .servicios {
+            padding: 80px 40px;
+            background: var(--blanco);
+        }
+
+        .grid-servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .servicio {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 15px;
+            background: var(--gris);
+            transition: var(--transition);
+            opacity: 0;
+            animation: aparecerServicio 1s forwards;
+        }
+
+        .grid-servicios .servicio:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+
+        .grid-servicios .servicio:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .grid-servicios .servicio:nth-child(3) {
+            animation-delay: 0.7s;
+        }
+
+        @keyframes aparecerServicio {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .servicio:hover {
+            transform: translateY(-15px);
+            background: var(--secundario);
+            color: var(--blanco);
+        }
+
+        .servicio i {
+            font-size: 3.5rem;
+            color: var(--primario);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .servicio:hover i {
+            color: var(--acento);
+            transform: scale(1.2);
+        }
+
+        .servicio h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* ====================================================
+                         CAJA ANIMADA OFERTA
+        =====================================================*/
+        .caja-oferta {
+            width: 120px;
+            height: 120px;
+            background: var(--primario);
+            margin: 60px auto;
+            position: relative;
+            animation: moverOferta 4s ease-in-out infinite alternate;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--blanco);
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        @keyframes moverOferta {
+            from {
+                transform: translateX(0) rotate(0deg);
+                background-color: var(--primario);
+                border-radius: 15px;
+            }
+
+            to {
+                transform: translateX(400px) rotate(360deg);
+                background-color: var(--acento);
+                border-radius: 50%;
+            }
+        }
+
+        /* ====================================================
+                         BOTÓN WHATSAPP
+        =====================================================*/
+        .whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--blanco);
+            font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            z-index: 1000;
+            animation: latido 2s infinite;
+        }
+
+        @keyframes latido {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.2);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            animation: none;
+        }
+
+        /* ====================================================
+                             FOOTER
+        =====================================================*/
+        footer {
+            background: var(--negro);
+            color: var(--blanco);
+            padding: 60px 40px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--acento);
+            position: relative;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primario);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--acento);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--blanco);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primario);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #999;
+        }
+
+        /* ====================================================
+                         MEDIA QUERIES
+        =====================================================*/
+        @media (max-width: 1024px) {
+            header {
+                padding: 15px 30px;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .categorias {
+                gap: 25px;
+            }
+
+            .categoria {
+                width: 220px;
+                height: 160px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .categorias {
+                gap: 15px;
+            }
+
+            .categoria {
+                width: 160px;
+                height: 120px;
+                font-size: 1.2rem;
+            }
+
+            .contenedor-motos {
+                grid-template-columns: 1fr;
+            }
+
+            .caja-oferta {
+                width: 100px;
+                height: 100px;
+                font-size: 0.9rem;
+            }
+
+            @keyframes moverOferta {
+                to {
+                    transform: translateX(200px) rotate(360deg);
+                }
+            }
+        }
